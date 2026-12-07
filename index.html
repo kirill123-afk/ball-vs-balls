@@ -171,8 +171,9 @@ canvas { display:block; cursor:crosshair; position:relative; z-index:1; touch-ac
 .lb-stat { font-size:11px; opacity:0.6; }
 .lb-wave { font-size:22px; font-weight:900; color:var(--gold); }
 .lb-date { font-size:10px; opacity:0.4; }
+/* ========== ИСПРАВЛЕНО: z-index 600 вместо 200 ========== */
 .modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.88); backdrop-filter:blur(12px);
-  display:none; align-items:center; justify-content:center; z-index:200; padding:20px; }
+  display:none; align-items:center; justify-content:center; z-index:600; padding:20px; }
 .modal-overlay.open { display:flex; }
 .modal-box { background:linear-gradient(135deg,#141428,#0a0a18);
   border:1px solid var(--border-hover); border-radius:24px; padding:26px; max-width:460px; width:100%;
@@ -199,8 +200,9 @@ canvas { display:block; cursor:crosshair; position:relative; z-index:1; touch-ac
 .btn-danger:hover { transform:scale(1.03); }
 .btn-gem { background:linear-gradient(135deg,var(--gem),var(--blue)); color:#fff; }
 .btn-tester { background:linear-gradient(135deg,#ff00ff,#8800ff); color:#fff; }
+/* ========== ИСПРАВЛЕНО: тестер выше ========== */
 #testerModal { position:fixed; inset:0; background:rgba(0,0,0,0.92); backdrop-filter:blur(14px);
-  display:none; align-items:center; justify-content:center; z-index:300; padding:20px; }
+  display:none; align-items:center; justify-content:center; z-index:650; padding:20px; }
 #testerModal.open { display:flex; }
 .tester-box { background:linear-gradient(135deg,#1a0a2a,#0a0018);
   border:2px solid #ff00ff; border-radius:24px; padding:22px; max-width:520px; width:100%;
@@ -231,11 +233,12 @@ canvas { display:block; cursor:crosshair; position:relative; z-index:1; touch-ac
 .tester-btn .tb-icon { font-size:16px; }
 #testerToast { position:fixed; top:20px; left:50%; transform:translateX(-50%);
   background:linear-gradient(135deg,#ff00ff,#8800ff); padding:12px 28px; border-radius:30px;
-  font-weight:700; z-index:350; color:#fff; box-shadow:0 10px 40px rgba(255,0,255,0.6);
+  font-weight:700; z-index:700; color:#fff; box-shadow:0 10px 40px rgba(255,0,255,0.6);
   animation:toastIn 0.3s ease-out; max-width:90vw; text-align:center; font-size:14px;
   border:1px solid #ff00ff; }
+/* ========== ИСПРАВЛЕНО: howto выше ========== */
 #howtoModal { position:fixed; inset:0; background:rgba(0,0,0,0.9); backdrop-filter:blur(12px);
-  display:none; align-items:center; justify-content:center; z-index:210; padding:20px; }
+  display:none; align-items:center; justify-content:center; z-index:620; padding:20px; }
 #howtoModal.open { display:flex; }
 .howto-inner { background:linear-gradient(135deg,#141428,#0a0a18);
   border:1px solid var(--border-hover); border-radius:24px; padding:26px; max-width:820px; width:100%;
@@ -328,7 +331,7 @@ canvas { display:block; cursor:crosshair; position:relative; z-index:1; touch-ac
 #gameover .go-earned { font-size:22px; font-weight:800; color:var(--gold); margin:10px 0; display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:center; }
 .toast { position:fixed; top:20px; left:50%; transform:translateX(-50%);
   background:linear-gradient(135deg,var(--gold),var(--orange)); padding:12px 28px; border-radius:30px;
-  font-weight:700; z-index:300; color:#000; box-shadow:0 10px 40px rgba(255,150,0,0.5);
+  font-weight:700; z-index:700; color:#000; box-shadow:0 10px 40px rgba(255,150,0,0.5);
   animation:toastIn 0.3s ease-out; max-width:90vw; text-align:center; font-size:14px; }
 @keyframes toastIn { from{top:-100px; opacity:0;} to{top:20px; opacity:1;} }
 .coin-svg { width:1em; height:1em; display:inline-block; vertical-align:-0.125em; filter:drop-shadow(0 0 4px rgba(255,200,0,0.5)); }
@@ -614,6 +617,7 @@ canvas { display:block; cursor:crosshair; position:relative; z-index:1; touch-ac
       <div class="currency-pill gems"><span id="gemIconHeader"></span><span id="gemsDisplay">0</span></div>
     </div>
     <button class="icon-btn" id="accountsBtn" title="Аккаунты">👥</button>
+    <button class="icon-btn" id="soundBtn" title="Звук">🔊</button>
     <button class="icon-btn" id="howtoMenuBtn" title="Как играть">❓</button>
   </div>
   <h1 class="menu-title">BALLS VS BALLS</h1>
@@ -662,11 +666,8 @@ var COIN_SVG = '<svg class="coin-svg" viewBox="0 0 24 24"><circle cx="12" cy="12
 var GEM_SVG = '<svg class="gem-svg" viewBox="0 0 24 24"><polygon points="12,2 22,9 12,22 2,9" fill="#00e5ff" stroke="#007799" stroke-width="1"/><polygon points="12,2 22,9 12,12 2,9" fill="#88f5ff"/><polygon points="12,12 22,9 12,22" fill="#00aacc"/><polygon points="12,12 2,9 12,22" fill="#00ccdd"/></svg>';
 
 var COMBO_DURATION = 4;
-// ============================================================
-// МОДИФИКАТОРЫ — СЛУЧАЙНЫЙ ШАНС С PITY
-// ============================================================
-var MODIFIER_BASE_CHANCE = 0.10; // 10% базовый шанс выпадения за волну
-var MODIFIER_PITY_STEP = 0.04;   // +4% за каждую волну без модификатора
+var MODIFIER_BASE_CHANCE = 0.10;
+var MODIFIER_PITY_STEP = 0.04;
 
 var STORE_KEY = 'bvb_store_v8';
 var OLD_KEYS = ['bvb_save_v7','bvb_save_v6','bvb_save_v5','bvb_save_v4'];
@@ -876,7 +877,7 @@ var timeFreeze = 0;
 var lastAutoSave = 0;
 var activeModifiers = [];
 var pendingModifierPick = false;
-var modifierPity = 0; // счётчик волн без модификатора
+var modifierPity = 0;
 
 var testerClickCount = 0;
 var testerClickTimer = null;
@@ -884,6 +885,228 @@ var testerClickTimer = null;
 var keys = {};
 var mouse = { x:0, y:0, down:false };
 var touchFire = false;
+// ============ SOUND SYSTEM ============
+var audioCtx = null;
+var masterGain = null;
+var audioInitialized = false;
+var soundEnabled = localStorage.getItem('bvb_sound') !== 'false';
+var lastSoundTime = {};
+
+function initAudio(){
+  if(audioInitialized) return;
+  try {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if(audioCtx.state === 'suspended') audioCtx.resume();
+    masterGain = audioCtx.createGain();
+    masterGain.gain.value = 0.35;
+    masterGain.connect(audioCtx.destination);
+    audioInitialized = true;
+  } catch(e){ console.warn('Audio unavailable', e); }
+}
+
+function canPlay(key, minGap){
+  if(!audioInitialized || !soundEnabled) return false;
+  var now = performance.now();
+  if(lastSoundTime[key] && now - lastSoundTime[key] < minGap) return false;
+  lastSoundTime[key] = now;
+  return true;
+}
+
+function playTone(freq, duration, type, volume, startFreq){
+  if(!audioInitialized || !soundEnabled) return;
+  var now = audioCtx.currentTime;
+  var osc = audioCtx.createOscillator();
+  var gain = audioCtx.createGain();
+  osc.type = type || 'sine';
+  if(startFreq){
+    osc.frequency.setValueAtTime(startFreq, now);
+    osc.frequency.exponentialRampToValueAtTime(Math.max(freq, 1), now + duration);
+  } else {
+    osc.frequency.value = freq;
+  }
+  gain.gain.setValueAtTime(0, now);
+  gain.gain.linearRampToValueAtTime(volume || 0.15, now + 0.005);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+  osc.connect(gain);
+  gain.connect(masterGain);
+  osc.start(now);
+  osc.stop(now + duration + 0.02);
+}
+
+function playNoise(duration, volume, freq, q){
+  if(!audioInitialized || !soundEnabled) return;
+  var now = audioCtx.currentTime;
+  var bufferSize = Math.floor(audioCtx.sampleRate * duration);
+  var buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+  var data = buffer.getChannelData(0);
+  for(var i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+  var src = audioCtx.createBufferSource();
+  src.buffer = buffer;
+  var filter = audioCtx.createBiquadFilter();
+  filter.type = 'bandpass';
+  filter.frequency.value = freq || 1000;
+  filter.Q.value = q || 1;
+  var gain = audioCtx.createGain();
+  gain.gain.setValueAtTime(volume || 0.2, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+  src.connect(filter);
+  filter.connect(gain);
+  gain.connect(masterGain);
+  src.start(now);
+}
+
+function playChord(freqs, duration, type, volume){
+  for(var i = 0; i < freqs.length; i++){
+    (function(f){ setTimeout(function(){ playTone(f, duration, type, volume); }, i * 20); })(freqs[i]);
+  }
+}
+
+var Sfx = {
+  shoot: function(){
+    if(!canPlay('shoot', 30)) return;
+    var f = 700 + Math.random() * 300;
+    playTone(f, 0.06, 'square', 0.06, f + 400);
+  },
+  hit: function(crit){
+    if(!canPlay('hit', 50)) return;
+    if(crit){ playTone(1200, 0.05, 'sine', 0.1); playTone(1600, 0.04, 'sine', 0.08); }
+    else playTone(400, 0.025, 'sine', 0.04);
+  },
+  kill: function(){
+    if(!canPlay('kill', 40)) return;
+    playTone(400, 0.08, 'triangle', 0.08, 600);
+    playNoise(0.06, 0.06, 800, 4);
+  },
+  bossKill: function(){
+    playNoise(0.4, 0.25, 300, 2);
+    playTone(90, 0.5, 'sawtooth', 0.2, 180);
+    playTone(60, 0.8, 'sine', 0.15);
+    setTimeout(function(){ playChord([523, 659, 784], 0.3, 'sine', 0.15); }, 200);
+  },
+  ability: function(){
+    playTone(180, 0.25, 'sawtooth', 0.12, 1000);
+    playNoise(0.15, 0.1, 1500, 3);
+  },
+  abilityReady: function(){
+    if(!canPlay('ready', 500)) return;
+    playTone(900, 0.05, 'sine', 0.08);
+    setTimeout(function(){ playTone(1300, 0.08, 'sine', 0.08); }, 50);
+  },
+  waveStart: function(){
+    playTone(440, 0.08, 'triangle', 0.12);
+    setTimeout(function(){ playTone(554, 0.08, 'triangle', 0.12); }, 90);
+    setTimeout(function(){ playTone(659, 0.15, 'triangle', 0.15); }, 180);
+  },
+  waveClear: function(){
+    [523, 659, 784, 1047].forEach(function(n, i){
+      setTimeout(function(){ playTone(n, 0.12, 'triangle', 0.15); }, i * 90);
+    });
+    setTimeout(function(){ playChord([523, 659, 784, 1047], 0.3, 'sine', 0.1); }, 400);
+  },
+  bossSpawn: function(){
+    playTone(80, 1.0, 'sawtooth', 0.2, 150);
+    playTone(50, 1.5, 'sine', 0.15);
+    playNoise(0.8, 0.1, 180, 1);
+  },
+  levelUp: function(){
+    [523, 587, 659, 784, 1047].forEach(function(n, i){
+      setTimeout(function(){ playTone(n, 0.1, 'triangle', 0.15); }, i * 70);
+    });
+    setTimeout(function(){ playChord([523, 659, 784, 1047], 0.35, 'sine', 0.12); }, 350);
+  },
+  coin: function(){
+    if(!canPlay('coin', 50)) return;
+    playTone(988, 0.05, 'sine', 0.15);
+    setTimeout(function(){ playTone(1319, 0.1, 'sine', 0.15); }, 45);
+  },
+  gem: function(){
+    if(!canPlay('gem', 60)) return;
+    playTone(1500, 0.04, 'sine', 0.12);
+    setTimeout(function(){ playTone(2000, 0.05, 'sine', 0.12); }, 35);
+    setTimeout(function(){ playTone(2500, 0.08, 'sine', 0.1); }, 70);
+  },
+  powerup: function(){
+    playTone(523, 0.06, 'triangle', 0.12);
+    setTimeout(function(){ playTone(784, 0.06, 'triangle', 0.12); }, 50);
+    setTimeout(function(){ playTone(1047, 0.1, 'triangle', 0.15); }, 100);
+  },
+  playerHurt: function(){
+    if(!canPlay('hurt', 150)) return;
+    playTone(150, 0.12, 'sawtooth', 0.15, 250);
+    playNoise(0.08, 0.1, 400, 1);
+  },
+  gameOver: function(){
+    playTone(440, 0.3, 'sawtooth', 0.15);
+    setTimeout(function(){ playTone(330, 0.35, 'sawtooth', 0.15); }, 300);
+    setTimeout(function(){ playTone(220, 0.5, 'sawtooth', 0.18); }, 650);
+    setTimeout(function(){ playTone(110, 0.7, 'sine', 0.15); }, 1000);
+  },
+  chestOpen: function(){
+    for(var i = 0; i < 10; i++){
+      (function(ii){
+        setTimeout(function(){ playNoise(0.04, 0.08, 2500, 6); }, ii * 50);
+      })(i);
+    }
+    setTimeout(function(){
+      playTone(1047, 0.3, 'sine', 0.18);
+      playTone(1319, 0.35, 'sine', 0.15);
+      playChord([523, 659, 784, 1047], 0.4, 'sine', 0.1);
+    }, 500);
+  },
+  reward: function(){
+    if(!canPlay('reward', 100)) return;
+    playTone(1568, 0.06, 'sine', 0.12);
+    setTimeout(function(){ playTone(2093, 0.1, 'sine', 0.12); }, 60);
+  },
+  purchase: function(){
+    playTone(1200, 0.04, 'sine', 0.1);
+    setTimeout(function(){ playTone(1600, 0.08, 'sine', 0.1); }, 50);
+    setTimeout(function(){ playTone(1900, 0.1, 'sine', 0.08); }, 100);
+  },
+  button: function(){
+    if(!canPlay('button', 50)) return;
+    playTone(600, 0.025, 'sine', 0.06, 800);
+  },
+  achievement: function(){
+    playChord([523, 659, 784, 1047], 0.25, 'triangle', 0.15);
+    setTimeout(function(){ playTone(1568, 0.35, 'triangle', 0.12); }, 250);
+    setTimeout(function(){ playTone(2093, 0.4, 'sine', 0.1); }, 400);
+  },
+  combo: function(level){
+    if(!canPlay('combo', 100)) return;
+    var f = 800 + Math.min(level * 80, 800);
+    playTone(f, 0.06, 'sine', 0.1);
+  }
+};
+
+// Init on any user interaction (browser policy)
+function tryInitAudio(){
+  if(!audioInitialized){ initAudio(); }
+  if(audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+}
+document.addEventListener('click', tryInitAudio);
+document.addEventListener('touchstart', tryInitAudio, { passive: true });
+document.addEventListener('keydown', tryInitAudio);
+
+// Sound toggle button
+function updateSoundBtn(){
+  var b = document.getElementById('soundBtn');
+  if(b) b.textContent = soundEnabled ? '🔊' : '🔇';
+}
+setTimeout(function(){
+  var b = document.getElementById('soundBtn');
+  if(b){
+    updateSoundBtn();
+    b.onclick = function(e){
+      e.stopPropagation();
+      soundEnabled = !soundEnabled;
+      localStorage.setItem('bvb_sound', soundEnabled ? 'true' : 'false');
+      updateSoundBtn();
+      if(soundEnabled){ tryInitAudio(); Sfx.button(); }
+    };
+  }
+}, 100);
+// ============ END SOUND SYSTEM ============
 
 function addXp(amount){
   sessionXp += amount;
@@ -894,6 +1117,7 @@ function addXp(amount){
     save.gems += 1;
     save.stats.totalGemsEarned += 1;
     showToast('⬆ Уровень ' + save.level + '! +1 💎');
+    Sfx.levelUp();
   }
   writeSave();
 }
@@ -1510,6 +1734,7 @@ function bindContentEvents(){
         if(s.achievement){ showToast('🔒 Нужна ачивка: '+ACHIEVEMENTS[s.achievement].name); return; }
         if(save.coins < s.price){ showToast('❌ Не хватает монет!'); return; }
         save.coins -= s.price;
+        Sfx.purchase();
         save.ownedSkins.push(id);
         writeSave(); checkAchievements();
         showToast('✓ Куплено: '+s.name);
@@ -1532,6 +1757,7 @@ function bindContentEvents(){
       var cost = upgradeCost(type, lvl);
       if(save.coins < cost){ showToast('❌ Не хватает монет!'); return; }
       save.coins -= cost;
+      Sfx.purchase();
       u[type] = lvl + 1;
       writeSave();
       showToast('⬆ Прокачано!');
@@ -1550,6 +1776,7 @@ function handlePet(id){
     if(p.gems > 0){
       if(save.gems < p.gems){ showToast('❌ Мало гемов!'); return; }
       save.gems -= p.gems;
+      Sfx.purchase();
     } else {
       if(save.coins < p.price){ showToast('❌ Мало монет!'); return; }
       save.coins -= p.price;
@@ -1618,6 +1845,7 @@ function openRewardChest(rewards){
   rewardsEl.innerHTML = ''; rewardsEl.classList.remove('show');
   btn.style.display = 'none'; confetti.innerHTML = '';
   modal.classList.add('open');
+  Sfx.chestOpen();
   setTimeout(function(){
     emoji.textContent = '📦';
     emoji.classList.remove('shake'); emoji.classList.add('burst');
@@ -1666,9 +1894,6 @@ function showToast(msg){
   setTimeout(function(){ t.remove(); }, 2200);
 }
 
-// ============================================================
-// МОДИФИКАТОРЫ
-// ============================================================
 function pickModifiers(){
   var pool = MODIFIERS.filter(function(m){ return activeModifiers.indexOf(m.id) === -1; });
   var pick = [];
@@ -1808,6 +2033,9 @@ function updatePets(dt){
 }
 function updatePlayer(dt){
   var p = player;
+  if(t === 'coins') Sfx.coin();
+  else if(t === 'gem') Sfx.gem();
+  else Sfx.powerup();
   if(!p || p.hp <= 0) return;
   var dx = 0, dy = 0;
   if(keys['w'] || keys['ц'] || keys['arrowup']) dy--;
@@ -1832,7 +2060,9 @@ function updatePlayer(dt){
     if(nearest) p.aim = Math.atan2(nearest.y - p.y, nearest.x - p.x);
     else if(len > 0.1) p.aim = Math.atan2(dy, dx);
   } else { p.aim = Math.atan2(mouse.y - p.y, mouse.x - p.x); }
+   var wasOnCd = p.abilityTimer > 0;
   p.attackTimer -= dt; p.abilityTimer -= dt;
+  if(wasOnCd && p.abilityTimer <= 0 && state === 'playing') Sfx.abilityReady();
   if(p.hitFlash > 0) p.hitFlash -= dt;
   if(p.regenTimer > 0){ p.regenTimer -= dt; p.hp = Math.min(p.maxHp, p.hp + p.maxHp * 0.05 * dt); }
   if(hasMod('regen')){ p.hp = Math.min(p.maxHp, p.hp + p.maxHp * 0.01 * dt); }
@@ -1841,7 +2071,7 @@ function updatePlayer(dt){
   var shooting = mouse.down || touchFire;
   if(shooting && p.attackTimer <= 0){ p.attackTimer = p.skin.fireRate / 1000; shoot(p); }
 }
-function shoot(p){
+function shoot(p){  Sfx.shoot();
   var a = p.aim + rand(-0.04, 0.04);
   var dmgBase = p.skin.damage * p.dmgMul * p.modDmgMul * p.tempDmgMul;
   var isCrit = Math.random() < (0.05 + (hasMod('crit') ? 0.10 : 0));
@@ -1856,6 +2086,7 @@ function useAbility(){
   if(p.abilityTimer > 0) return;
   p.abilityTimer = (p.skin.abilityCD * p.modCdMul) / 1000;
   save.stats.totalAbilities++;
+  Sfx.ability();
   var i, e, a, ang, dmg = p.dmgMul * p.modDmgMul * p.tempDmgMul;
   switch(p.skin.id){
     case 'fire': spawnProjectile(p.x, p.y, p.aim, 450, 45*dmg, 'player', { color:'#ff7700', r:16, life:2, aoe:110, burn:3 }); break;
@@ -2087,9 +2318,11 @@ function updateEnemies(dt){
       }
       if(hasMod('vamp')){ p.hp = Math.min(p.maxHp, p.hp + p.maxHp * 0.005); }
       addCombo();
+      if(combo % 3 === 0) Sfx.combo(combo);
       spawnParticles(e.x, e.y, e.color, e.boss?60:15, e.boss?520:260, 0.7);
       if(e.boss) shakeT = 0.5;
       if(e.boss || Math.random() < 0.12) spawnPowerUp(e.x, e.y);
+      if(e.boss) Sfx.bossKill(); else Sfx.kill();
       enemies.splice(i, 1);
       continue;
     }
@@ -2179,6 +2412,7 @@ function damageEnemy(e, dmg, silent, crit){
   e.hp -= dmg;
   if(!silent){
     e.hitFlash = 0.1;
+    Sfx.hit(crit);
     if(dmg >= 1){
       var col = crit ? '#ffcc00' : timeFreeze > 0 ? '#aaddff' : (dmg >= 40 ? '#ffcc00' : '#ffffff');
       addFloatText(e.x + rand(-10,10), e.y - e.r - 8, (crit?'КРИТ ':'')+'-'+Math.round(dmg), col, dmg >= 40 || crit);
@@ -2201,6 +2435,7 @@ function damagePlayer(dmg){
   combo = 0; comboTimer = 0;
   shakeT = Math.min(0.2, shakeT+0.06);
   spawnParticles(p.x, p.y, '#ff3355', 8, 200, 0.4);
+  Sfx.playerHurt();
   addFloatText(p.x + rand(-10,10), p.y - p.r - 12, '-'+Math.round(dmg), '#ff4444', true);
   if(p.hp <= 0){ p.hp = 0; gameOver(); }
 }
@@ -2244,30 +2479,22 @@ function updateParticles(dt){
 }
 function addCombo(){ combo++; comboTimer = COMBO_DURATION; }
 
-// ============================================================
-// СТАРТ ВОЛНЫ С РАНДОМНЫМ ШАНСОМ МОДИФИКАТОРА
-// ============================================================
 function startWave(){
   waves++;
   if(waves > save.stats.bestWave) save.stats.bestWave = waves;
   showMessage('ВОЛНА ' + waves, waves % 5 === 0 ? '#ff3355' : '#66ccff');
-
-  // ============ МОДИФИКАТОР: МАЛЕНЬКИЙ ШАНС С PITY ============
+  if(waves % 5 === 0 && waves > 0) Sfx.bossSpawn(); else Sfx.waveStart();
   if(waves >= 2){
     var chance = MODIFIER_BASE_CHANCE + modifierPity * MODIFIER_PITY_STEP;
     if(Math.random() < chance){
-      // Выпал модификатор! Сбрасываем pity
       modifierPity = 0;
       pendingModifierPick = true;
       pickModifiers();
-      return; // ждём выбора, волна начнётся после
+      return;
     } else {
-      // Не выпал — увеличиваем шанс на следующую волну
       modifierPity++;
     }
   }
-
-  // Обычный спавн волны
   var count = 4 + waves*2;
   var hpMul = 1 + (waves-1)*0.15;
   spawnQueue = [];
@@ -2295,6 +2522,7 @@ function updateWaves(dt){
       if(player && player.hp > 0) player.regenTimer = 5;
       if(hasMod('shield') && player) player.shield += 40;
       showMessage('ВОЛНА ЗАЧИЩЕНА!', '#44ff88');
+      Sfx.waveClear();
       writeSave();
       checkAchievements();
     }
@@ -2345,6 +2573,7 @@ function checkAchievements(){
     for(var i = 0; i < newOnes.length; i++) save.unlockedAchievements.push(newOnes[i]);
     writeSave();
     showToast('🏆 Новое достижение!');
+    Sfx.achievement();
   }
 }
 
@@ -2556,6 +2785,7 @@ function showMessage(text, color){
 }
 function gameOver(){
   state = 'dead'; exitLock();
+  Sfx.gameOver();
   var today = new Date();
   store.records.push({
     nick: save.nickname, wave: waves, score: score,
@@ -2626,6 +2856,18 @@ if(!save){
 }
 requestAnimationFrame(loop);
 window.__selectAccount = selectAccount;
+// Click sound for buttons
+document.addEventListener('click', function(e){
+  var t = e.target;
+  if(!t) return;
+  if(t.tagName === 'BUTTON' || t.classList.contains('tab') || t.classList.contains('skin-card') ||
+     t.classList.contains('pet-card') || t.classList.contains('chest-card') ||
+     t.classList.contains('menu-btn') || t.classList.contains('start-btn') ||
+     t.classList.contains('upg-btn') || t.classList.contains('claim-btn') ||
+     t.classList.contains('tester-btn') || t.classList.contains('acc-item')){
+    Sfx.button();
+  }
+});
 })();
 </script>
 </body>
